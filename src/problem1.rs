@@ -174,18 +174,18 @@ pub fn count_numbers() -> CountNumbers {
 
     final_counts.sort_by_key(|entry| entry.1);
 
-    let mut final_counts = VecDeque::from(final_counts);
+    let len = final_counts.len();
 
     CountNumbers {
         most_common: [
-            final_counts.pop_back().unwrap().into(),
-            final_counts.pop_back().unwrap().into(),
-            final_counts.pop_back().unwrap().into(),
+            final_counts[len - 1].into(),
+            final_counts[len - 2].into(),
+            final_counts[len - 3].into(),
         ],
         least_common: [
-            final_counts.pop_front().unwrap().into(),
-            final_counts.pop_front().unwrap().into(),
-            final_counts.pop_front().unwrap().into(),
+            final_counts[0].into(),
+            final_counts[1].into(),
+            final_counts[2].into(),
         ],
     }
 }
