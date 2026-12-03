@@ -428,46 +428,40 @@ pub const MAP: [u256; 141] = [
     ),
 ];
 
-pub fn find_squares<const N: usize>(map: [u256; N]) -> usize {
+pub fn find_squares<const N: usize>(map: [u256; N]) -> u32 {
     let mut count = 0;
     for (row_index, row) in map.iter().enumerate() {
-        for (square_size_minus_one, subsequent_row) in map[row_index + 1..].iter().enumerate() {
-            let matches = row & subsequent_row;
-            let window: u256 = (u256::ONE << (square_size_minus_one + 1)) | u256::ONE;
-            //anyone know an obscure x86 instruction to do this part faster?
-            for bit in 0..N {
-                count += Into::<usize>::into((window & (matches >> bit)) == window);
-            }
+        for (square_size_minus_one, subsequent_row) in map[row_index + 1..]
+            .iter()
+            .enumerate()
+            .map(|(s, r)| (s + 1, r))
+        {
+            let matches = row
+                & (row << square_size_minus_one)
+                & (subsequent_row & subsequent_row << square_size_minus_one);
+            count += matches.count_ones();
         }
     }
     count
 }
 
-pub fn find_squares_with_rotation(map: &[u256]) -> usize {
+pub fn find_squares_with_rotation(map: &[u256]) -> u32 {
     let mut count = 0;
 
-    //grow square window, walk the points around the edges
-    //should find squares made of knights moves
-    for square_aabb_size in 2..map.len() + 1 {
-        let mut count_for_square = 0;
-        for (row_index, top_row) in map[0..map.len() + 1 - square_aabb_size].iter().enumerate() {
-            let top_bit = u256::ONE << (square_aabb_size - 1);
-            for bit in 0..map.len() {
-                for rotation in 0..square_aabb_size - 1 {
-                    count_for_square += Into::<usize>::into(
-                        (top_row >> bit) & (u256::ONE << (square_aabb_size - 1 - rotation)) != 0
-                            && ((map[row_index + rotation] >> bit) & u256::ONE != 0)
-                            && ((map[row_index + square_aabb_size - 1 - rotation] >> bit)
-                                & top_bit
-                                != 0)
-                            && ((map[row_index + square_aabb_size - 1] >> bit)
-                                & u256::ONE << rotation)
-                                != 0,
-                    );
-                }
+    for (row_index, top_row) in map.iter().enumerate() {
+        for (square_aabb_size_minus_one, bottom_row) in map[row_index + 1..]
+            .iter()
+            .enumerate()
+            .map(|(s, r)| (s + 1, r))
+        {
+            for rotation in 0..square_aabb_size_minus_one {
+                let matches = (top_row << rotation)
+                    & (map[row_index + rotation] << square_aabb_size_minus_one)
+                    & map[row_index + square_aabb_size_minus_one - rotation]
+                    & bottom_row << (square_aabb_size_minus_one - rotation);
+                count += matches.count_ones();
             }
         }
-        count += count_for_square;
     }
     count
 }
