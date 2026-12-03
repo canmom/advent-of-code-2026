@@ -1,7 +1,9 @@
+use ethnum::uint;
 use std::env;
 
 mod problem1;
 mod problem2;
+mod problem3;
 
 fn main() {
     let problem: u32 = env::args()
@@ -27,6 +29,14 @@ fn main() {
                 "Longest program has length: {}",
                 problem2::longest_permutation(problem2::PROGRAM)
             )
+        }
+        3 => {
+            println!("# Problem 3");
+            println!("Squares: {}", problem3::find_squares(problem3::MAP));
+            println!(
+                "Squares with rotation: {}",
+                problem3::find_squares_with_rotation(&problem3::MAP)
+            );
         }
         _ => {
             println!("This problem has not yet been solved!")
