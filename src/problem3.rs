@@ -455,8 +455,8 @@ pub fn find_squares_with_rotation(map: &[u256]) -> u32 {
             .map(|(s, r)| (s + 1, r))
         {
             for rotation in 0..square_aabb_size_minus_one {
-                let matches = (top_row << rotation)
-                    & (map[row_index + rotation] << square_aabb_size_minus_one)
+                let matches = top_row << rotation
+                    & map[row_index + rotation] << square_aabb_size_minus_one
                     & map[row_index + square_aabb_size_minus_one - rotation]
                     & bottom_row << (square_aabb_size_minus_one - rotation);
                 count += matches.count_ones();
