@@ -4,6 +4,7 @@ mod problem1;
 mod problem2;
 mod problem3;
 mod problem4;
+mod problem5;
 
 fn main() {
     let problem: u32 = env::args()
@@ -48,6 +49,17 @@ fn main() {
             let total_joined: usize =
                 problem4::minimum_instructions_build(&problem4::BARCODES.concat());
             println!("total instructions as one huge code: {}", total_joined);
+        }
+        5 => {
+            println!("# Problem 5");
+            println!(
+                "sum of numbers that can be made with max 3 ops: {}",
+                problem5::transitive_closure_depth_sum(&problem5::ELF_OPS, 3)
+            );
+            println!(
+                "sum of numbers that can be made without ever exceeding 9999: {}",
+                problem5::transitive_closure_limited_sum(&problem5::ELF_OPS, 9999)
+            );
         }
         _ => {
             println!("This problem has not yet been solved!")
