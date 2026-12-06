@@ -5,3 +5,4 @@ edition = "2024"
 
 [dependencies]
 ethnum = "1.5.3"
+tinyvec = "1.13.3"

@@ -1,9 +1,9 @@
-use ethnum::uint;
 use std::env;
 
 mod problem1;
 mod problem2;
 mod problem3;
+mod problem4;
 
 fn main() {
     let problem: u32 = env::args()
@@ -37,6 +37,17 @@ fn main() {
                 "Squares with rotation: {}",
                 problem3::find_squares_with_rotation(&problem3::MAP)
             );
+        }
+        4 => {
+            println!("# Problem 4");
+            let total_separate: usize = problem4::BARCODES
+                .into_iter()
+                .map(problem4::minimum_instructions_build)
+                .sum();
+            println!("total instructions as separate codes: {}", total_separate);
+            let total_joined: usize =
+                problem4::minimum_instructions_build(&problem4::BARCODES.concat());
+            println!("total instructions as one huge code: {}", total_joined);
         }
         _ => {
             println!("This problem has not yet been solved!")
