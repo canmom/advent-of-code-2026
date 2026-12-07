@@ -1,4 +1,4 @@
-use glam::{Affine2, I64Vec2, Mat2, Mat3, Vec3Swizzles};
+use glam::{I64Vec2, Mat3, Vec3Swizzles};
 use std::collections::HashSet;
 pub mod data;
 
