@@ -1,10 +1,13 @@
 use std::env;
 
+use glam::i64vec2;
+
 mod problem1;
 mod problem2;
 mod problem3;
 mod problem4;
 mod problem5;
+mod problem6;
 
 fn main() {
     let problem: u32 = env::args()
@@ -60,6 +63,15 @@ fn main() {
                 "sum of numbers that can be made without ever exceeding 9999: {}",
                 problem5::transitive_closure_limited_sum(&problem5::ELF_OPS, 9999)
             );
+        }
+        6 => {
+            println!("# Problem 6");
+            let grid = problem6::Grid::from_edges(problem6::data::ELF_GRID.iter().copied());
+            println!("Grid:\n{}", grid);
+            println!("Centre: {}", grid.centre());
+            let target_position =
+                grid.orient(i64vec2(47, 30), i64vec2(29, 59), i64vec2(56, 35), 2026);
+            println!("Position of 2026 after alignment: {}", target_position);
         }
         _ => {
             println!("This problem has not yet been solved!")

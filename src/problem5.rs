@@ -24,6 +24,7 @@ pub static ELF_OPS: [Operation; 9] = [
     Div(2),
 ];
 
+#[allow(unused)]
 pub static TEST_OPS: [Operation; 6] = [
     Append(9),
     Mult(9),
