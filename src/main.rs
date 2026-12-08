@@ -8,6 +8,7 @@ mod problem3;
 mod problem4;
 mod problem5;
 mod problem6;
+mod problem7;
 
 fn main() {
     let problem: u32 = env::args()
@@ -72,6 +73,17 @@ fn main() {
             let target_position =
                 grid.orient(i64vec2(47, 30), i64vec2(29, 59), i64vec2(56, 35), 2026);
             println!("Position of 2026 after alignment: {}", target_position);
+        }
+        7 => {
+            println!("# Problem 7");
+            println!(
+                "The shovel can be found at: {:?}",
+                problem7::find_recursive(problem7::data::INSTRUCTIONS.iter().copied(), "SHOVEL")
+            );
+            println!(
+                "X can be found at: {:?}",
+                problem7::find_recursive(problem7::data::INSTRUCTIONS.iter().copied(), "X")
+            );
         }
         _ => {
             println!("This problem has not yet been solved!")
